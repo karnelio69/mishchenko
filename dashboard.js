@@ -1,17 +1,26 @@
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
 const hero=document.querySelector('.hero')
-hero.insertAdjacentHTML('afterbegin','<div class="scenes" aria-hidden="true"><div></div><div></div><i></i></div><button class="motion"></button>')
-const pause=hero.querySelector('.motion')
-let playing=!motionPref.matches
-function syncMotion(){
- hero.classList.toggle('still',!playing)
- pause.setAttribute('aria-label',playing?'Приостановить фон':'Включить анимацию фона')
+hero.insertAdjacentHTML('afterbegin','<div class="scenes" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1"></video></div><button class="motion" type="button"></button>')
+const pause=hero.querySelector('.motion'),film=hero.querySelector('video')
+film.muted=true
+let playing=!motionPref.matches&&!navigator.connection?.saveData,visible=false
+function buttonState(){
+ pause.setAttribute('aria-label',playing?'Приостановить видео':'Включить видео')
  pause.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="'+(playing?'M5 4h3v12H5zM12 4h3v12h-3z':'M6 3l11 7-11 7z')+'"/></svg>'
 }
+function syncMotion(){
+ buttonState()
+ if(!playing||!visible||document.hidden){film.pause();return}
+ if(!film.hasAttribute('src'))film.src='peloton.mp4'
+ film.play().catch(err=>{if(err.name!=='AbortError'){playing=false;buttonState()}})
+}
+film.onplaying=()=>film.classList.add('ready')
+film.onerror=()=>{film.classList.remove('ready');pause.hidden=true}
 pause.onclick=()=>{playing=!playing;syncMotion()}
 motionPref.onchange=()=>{playing=!motionPref.matches;syncMotion()}
-syncMotion()
-new IntersectionObserver(([entry])=>hero.classList.toggle('off',!entry.isIntersecting)).observe(hero)
+document.addEventListener('visibilitychange',syncMotion)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(hero)
+buttonState()
 const planDates=Object.keys(days).filter(k=>days[k][2]!=='rest')
 let done=new Set(),persistent=true
 try{done=new Set(JSON.parse(localStorage.getItem('em-days-v1')||'[]').filter(x=>planDates.includes(x)))}catch{persistent=false}

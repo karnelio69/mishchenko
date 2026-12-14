@@ -1,6 +1,6 @@
 const $=q=>document.querySelector(q),main=$('main'),nav=[...document.querySelectorAll('nav button')]
 const names={bike:'Станок',gym:'Силовая',run:'Бег',ski:'Лыжи',test:'Тест',rest:'Отдых'}
-const colors={bike:'#ff6938',gym:'#b291ff',run:'#44dbad',ski:'#50bfff',test:'#ffc44c',rest:'#8693a4'}
+const colors={bike:'#e74e16',gym:'#8654d9',run:'#04856a',ski:'#1478c2',test:'#af7200',rest:'#8693a4'}
 const paths={bike:'M8 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M23 17a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M4.5 17 9 9h8l-5 8H5m7 0L7 6H5m1 0h4m9.5 11L16 5h3',gym:'M4 8v8m3-11v14m10-14v14m3-11v8M1 12h3m3 0h10m3 0h3',run:'M15 4a1.5 1.5 0 1 0 0 .1M5 11l3-4 5 1 3 4h4m-7-4-3 7 5 2 1 5m-6-7-3 4H2',ski:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4 0-2-4m14 4h-4l2-4M4 14h4l-2 4m14-4h-4l2 4',test:'M5 22V3q4-3 8 0t8 0v11q-4 3-8 0t-8 0',rest:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',cal:'M3 6q0-2 2-2h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2ZM7 2v5m10-5v5M3 10h18',weeks:'M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5',total:'M1 12h6l4-9 4 18 3-9h5',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6'}
 function icon(k,size=20){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:'+(colors[k]||'inherit')+'" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'" transform="'+(k==='gym'?'rotate(-40 12 12)':'')+'"/></svg>'}
 nav.forEach((b,i)=>b.insertAdjacentHTML('afterbegin',icon(['cal','gym','total'][i],19)))

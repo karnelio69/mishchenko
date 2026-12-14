@@ -2,15 +2,15 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic.woff2);font-weight:200 800;unicode-range:U+0400-045F;font-display:swap}
 @font-face{font-family:Oswald;src:url(fonts/oswald-latin.woff2);font-weight:200 700;font-display:swap}
 @font-face{font-family:Oswald;src:url(fonts/oswald-cyrillic.woff2);font-weight:200 700;unicode-range:U+0400-045F;font-display:swap}
-:root{color-scheme:dark;--hot:#ff602a;--blue:#48bbff;--line:#2b3038;--dim:#a4aebc;--z0:#a8b7ce;--z1:#41bcff;--z2:#33dcb9;--z3:#ffae3c;--z4:#ff5946}
+:root{color-scheme:light;--hot:#ff602a;--blue:#096aa8;--line:#dce5ef;--dim:#5a697d;--z0:#626f83;--z1:#0a7dbd;--z2:#008669;--z3:#b15e02;--z4:#c93e28}
 *{box-sizing:border-box}
-body{margin:0;background:#0a0c10;color:#f5f7fb;font:500 16px/1.55 Manrope,Arial,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 2% 20%,#fff3ea,transparent 38%),linear-gradient(120deg,#f6f9fd,#e2f0fc) fixed;color:#132338;font:500 16px/1.55 Manrope,Arial,sans-serif}
 button,a{color:inherit;font:inherit;cursor:pointer;transition:background .18s,color .18s,transform .18s}
 button{border:none;background:none;padding:0}
 button:disabled{opacity:.3;cursor:default}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .wrap{width:min(90%,1296px);margin:auto}
-header{background:#0b0d11;border-bottom:1px solid #ffffff12}
+header{background:white;border-bottom:1px solid #ffffff12}
 .bar,.logo,.progress,nav,nav button,.stats,.stats span,.row,.switch,.legend,.legend span,.type,.tag,.garmin,.garmin a,.fit-download,.readout,.complete button{display:flex;align-items:center}
 .bar,.row,.garmin{justify-content:space-between}
 .bar{height:74px}
@@ -18,23 +18,19 @@ header{background:#0b0d11;border-bottom:1px solid #ffffff12}
 nav{gap:36px;height:100%}
 nav button{height:100%;gap:9px;color:var(--dim);position:relative;font-size:15px;font-weight:700}
 nav svg{color:inherit!important}
-nav .active,nav button:hover{color:white}
+nav .active,nav button:hover{color:#142438}
 nav .active svg{color:var(--hot)!important}
 nav .active:after{content:'';position:absolute;inset:auto 0 0;background:var(--hot);height:3px;box-shadow:0 -4px 16px #ff602a55}
 .progress{gap:12px;font-size:14px;text-align:right}
 .progress small{display:block;font-size:12px}
-.progress b{background:radial-gradient(closest-side,#101318 82%,transparent 84%),conic-gradient(var(--hot) var(--pct),#353b43 0);width:46px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.progress b{background:radial-gradient(closest-side,white 82%,transparent 84%),conic-gradient(var(--hot) var(--pct),#e4ecf5 0);width:46px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(35px,3vw,54px) 0}
-.scenes,.scenes div,.scenes i,.hero:after{position:absolute;inset:0;pointer-events:none}
-.scenes{z-index:-2}
-.scenes div{background:url(race.png) 50% 7%/cover;animation:zoom 22s ease-in-out infinite alternate;transform-origin:74% 25%}
-.scenes div+div{background-image:url(road.png);opacity:0;animation:fade 24s ease-in-out infinite,zoom 18s ease-in-out infinite alternate-reverse}
-.scenes i{background:radial-gradient(ellipse at 94% 40%,#ffa8443d,transparent 35%);mix-blend-mode:screen;animation:light 8s ease-in-out infinite alternate}
-@keyframes zoom{to{transform:scale(1.085)}}
-@keyframes fade{0%,34%,94%,100%{opacity:0}45%,82%{opacity:1}}
-@keyframes light{from{opacity:.1}to{transform:translateX(-11%);opacity:.85}}
-.still .scenes *,.off .scenes *{animation-play-state:paused}
-.hero:after{content:'';z-index:-1;background:linear-gradient(90deg,#090b10bd,transparent 64%),linear-gradient(0deg,#0a0c10,transparent 30%)}
+.scenes,.hero:after{position:absolute;inset:0;pointer-events:none}
+.scenes{z-index:-2;background:#142639 url(race.png) center 7%/cover}
+.scenes video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%;opacity:0;transition:opacity .55s}
+.scenes video.ready{opacity:1}
+.motion[hidden]{display:none}
+.hero:after{content:'';z-index:-1;background:linear-gradient(90deg,#061324eb 0%,#091727a8 28%,transparent 68%),linear-gradient(0deg,#07172a82,transparent 28%)}
 .motion,.switch button,.readout button{border:1px solid #ffffff28;border-radius:50%;display:grid;place-items:center;width:37px;height:37px;background:#1a1f26}
 .motion{position:absolute;right:5%;bottom:32px;background:#1014198c;backdrop-filter:blur(8px)}
 .motion:hover,.switch button:enabled:hover,.readout button:hover{background:#343e4c}
@@ -48,7 +44,7 @@ em{font-style:normal;color:var(--hot)}
 .stats span+span{border-left:1px solid #ffffff40;padding-left:20px}
 main{padding:24px 0 80px}
 .layout{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:start;gap:24px}
-.card,.move{background:#14171d;border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.card,.move{background:white;box-shadow:0 10px 32px #2448750b;border-radius:20px;border:1px solid var(--line);overflow:hidden}
 .pad{padding:26px}
 h2,h3,p{margin:0}
 h2{font-size:26px;line-height:1.25;letter-spacing:-.8px;font-weight:800}
@@ -57,13 +53,13 @@ small,.muted,.note{font-size:14px;color:var(--dim)}
 .switch{gap:9px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:18px 0;text-align:center}
 .grid small{padding:4px 0 8px;text-transform:uppercase;font-size:12px;letter-spacing:1px;font-weight:800}
-.grid button{height:clamp(55px,4.6vw,70px);border-radius:11px;font-size:16px;display:grid;place-content:center;justify-items:center;gap:3px;font-weight:800;background:#20242c;position:relative}
-.grid button.empty{background:#181b21;color:#858f9e;font-weight:500}
-.grid button:hover{background:#303845;transform:translateY(-2px)}
+.grid button{height:clamp(55px,4.6vw,70px);border-radius:11px;font-size:16px;display:grid;place-content:center;justify-items:center;gap:3px;font-weight:800;background:#eff4fa;position:relative}
+.grid button.empty{background:#fafbfd;color:#697a8c;font-weight:500}
+.grid button:hover{background:#d9e7f7;transform:translateY(-2px)}
 .grid button.chosen{color:#fff;background:linear-gradient(135deg,#ff7430,#ef4219);box-shadow:0 3px 20px #ff501933}
 .chosen svg{color:white!important}
-.done:before{content:'✓';position:absolute;right:2px;top:-3px;color:#75efbf;font-size:14px}
-.legend{gap:12px 18px;font-size:14px;border-top:1px solid var(--line);padding-top:17px;flex-wrap:wrap;color:#c2c9d3}
+.done:before{content:'✓';position:absolute;right:2px;top:-3px;color:#077954;font-size:14px}
+.legend{gap:12px 18px;font-size:14px;border-top:1px solid var(--line);padding-top:17px;flex-wrap:wrap;color:#485b70}
 .note{margin:12px 5px 20px}
 .date{padding:20px 26px;flex-wrap:wrap;gap:6px}
 .date b{font-size:19px}
@@ -82,22 +78,22 @@ small,.muted,.note{font-size:14px;color:var(--dim)}
 .rest:before{background:url(road.png) center/cover}
 .body,.moves{display:grid;gap:18px}
 .body>*{min-width:0}
-.body p,.step span,.move p{color:#c3cbd6;line-height:1.65}
-.track{height:92px;margin-top:12px;display:flex;align-items:end;background:repeating-linear-gradient(0deg,#ffffff15 0 1px,transparent 1px 25%);border-bottom:1px solid #505764}
+.body p,.step span,.move p{color:#40536c;line-height:1.65}
+.track{height:92px;margin-top:12px;display:flex;align-items:end;background:repeating-linear-gradient(0deg,#dce6f0 0 1px,transparent 1px 25%);border-bottom:1px solid #ccd8e4}
 .track button{min-width:3px;height:100%;display:flex;align-items:end;padding-right:1px}
 .track button:after{content:'';background:linear-gradient(to bottom,var(--hue),color-mix(in srgb,var(--hue),transparent 54%));border-top:2px solid var(--hue);height:var(--y);width:100%;border-radius:3px 3px 0 0;transform-origin:bottom;animation:rise .55s ease-out}
-.track button.lit:after{border-color:white;filter:brightness(1.3)}
+.track button.lit:after{border-color:#153b69;filter:saturate(1.4)}
 @keyframes rise{from{transform:scaleY(.08)}}
-.readout{justify-content:space-between;gap:8px;text-align:center;color:#cdeaff;font-size:14px;font-weight:700;margin-top:10px;min-height:42px}
+.readout{justify-content:space-between;gap:8px;text-align:center;color:#254668;font-size:14px;font-weight:700;margin-top:10px;min-height:42px}
 .readout button{flex:none;width:32px;height:32px}
 .garmin{padding:22px;gap:16px;flex-wrap:wrap}
 .garmin a,.fit-download,.complete button{justify-content:center;gap:10px;border-radius:12px;text-decoration:none;padding:13px 18px;font-size:15px;font-weight:800}
 .fit-download{background:var(--hot);color:#110f0d}
 .fit-download:hover{background:#ff8258}
-.garmin a,.complete button{background:#232b35;border:1px solid #38434f}
-.garmin a:hover,.complete button:hover{background:#2c3949}
+.garmin a,.complete button{background:#e7f2ff;color:#154575;border:1px solid #ccddf1}
+.garmin a:hover,.complete button:hover{background:#cee5ff}
 .complete button{width:100%}
-.complete button[aria-pressed=true]{color:#71f1bb;border-color:#42be98;background:#15332d}
+.complete button[aria-pressed=true]{color:#08614a;border-color:#42be98;background:#dcf9ee}
 .complete small{display:block;text-align:center;margin-top:8px;font-size:13px}
 .garmin details{width:100%}
 details{border-top:1px solid var(--line);padding-top:14px}
@@ -106,25 +102,33 @@ summary{cursor:pointer;font-weight:700}
 .step{display:flex;align-items:baseline;gap:16px}
 .step b{min-width:85px;color:var(--blue)}
 .metrics{display:flex;gap:12px;flex-wrap:wrap}
-.metrics div{flex:1;min-width:120px;background:#1d222b;padding:12px;border-radius:12px}
+.metrics div{flex:1;min-width:120px;background:#f0f6fc;padding:12px;border-radius:12px}
 .metrics strong{display:block;margin-top:6px}
 .tabs{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
-.tabs button{background:#20252e;border-radius:10px;padding:10px 16px;font-weight:700}
+.tabs button{background:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
 .tabs .on{background:var(--hot);color:#0a0c10}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .move{padding:20px}
-.move b{color:#ff7f50}
+.move b{color:#c74312}
 .move svg{width:100%;height:160px;margin:12px auto;display:block;background:radial-gradient(#253441,#10161e);border-radius:12px}
 .zone-grid{display:grid;grid-template-columns:auto 1fr auto;gap:20px 32px;align-items:center}
-.meter{height:9px;border-radius:5px;background:#292f39;margin-top:7px}
+.meter{height:9px;border-radius:5px;background:#e1e9f1;margin-top:7px}
 .meter i{display:block;height:100%;border-radius:5px;animation:grow .6s ease;transform-origin:left}
 @keyframes grow{from{transform:scaleX(0)}}
 @media(max-width:1050px){
 .wrap{width:94%}.layout{grid-template-columns:45% minmax(0,1fr);gap:14px}.pad,.date,.garmin,.banner{padding:17px}.grid{gap:4px}.banner:before{background-size:auto 100%}.banner.run,.banner.ski,.banner.gym{aspect-ratio:auto;min-height:158px}.banner.run:before,.banner.ski:before,.banner.gym:before{background-size:auto 304%;background-position-x:78%}.gallery{grid-template-columns:1fr 1fr}.legend{gap:10px 13px}.garmin a{width:100%}.stats{gap:12px}.stats span+span{padding-left:12px}.logo b{display:none}nav{gap:24px}.bar{height:64px}h2{font-size:22px}}
 @media(max-width:760px){
 .wrap{width:92%}.layout,.gallery{grid-template-columns:1fr}.logo b{display:block;font-size:16px}.logo svg{width:55px}.progress b{width:39px;font-size:12px}.progress{font-size:13px}.progress small{font-size:11px}.bar{height:58px}
-nav{position:fixed;inset:auto 0 0;background:#11151bf5;backdrop-filter:blur(15px);border-top:1px solid var(--line);height:calc(65px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);justify-content:space-evenly;gap:0;z-index:10}
+nav{position:fixed;inset:auto 0 0;background:#fffffff5;backdrop-filter:blur(15px);border-top:1px solid var(--line);height:calc(65px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);justify-content:space-evenly;gap:0;z-index:10}
 nav button{flex:1;justify-content:center;flex-direction:column;gap:3px;font-size:13px}nav .active:after{inset:0 30% auto}
-.hero{padding:28px 0 15px}.scenes div{background-position:76% top;transform-origin:74% 20%}.hero:after{background:linear-gradient(90deg,#05080ec9,transparent 75%),linear-gradient(0deg,#0a0c10,transparent 36%)}.tag{font-size:11px;letter-spacing:1.2px}.tag:before{height:12px;width:25px}h1{font-size:clamp(42px,11vw,62px);margin:20px 0 36px 2px}.motion{right:4%;bottom:15px;width:32px;height:32px}.stats{font-size:13px}.stats span:first-child{display:none}.stats span:nth-child(2){border:0;padding:0}
+.hero{padding:28px 0 15px}.scenes{background-position:76% top}.hero:after{background:linear-gradient(90deg,#05080ec9,transparent 75%),linear-gradient(0deg,#09152599,transparent 36%)}.tag{font-size:11px;letter-spacing:1.2px}.tag:before{height:12px;width:25px}h1{font-size:clamp(42px,11vw,62px);margin:20px 0 36px 2px}.motion{right:4%;bottom:15px;width:32px;height:32px}.stats{font-size:13px}.stats span:first-child{display:none}.stats span:nth-child(2){border:0;padding:0}
 main{padding:16px 0 100px}.grid{margin:12px 0}.grid button{height:50px;border-radius:9px;font-size:15px}.legend{font-size:13px;gap:8px 14px;padding-top:13px}.card{border-radius:16px}.layout>div{display:contents}.garmin{grid-row:4}.note{margin:0 2px}.date b{font-size:17px}.date small{font-size:13px}.banner{min-height:158px}.banner h2{font-size:25px}.banner:after{background:linear-gradient(90deg,#0b0e15 2%,#0a101aaa 56%,transparent)}.banner:before{background-position-x:10%}.tabs{gap:6px}.tabs button{padding:9px 11px;font-size:14px}.zone-grid{font-size:14px;gap:17px 12px}.zone-grid>span{font-size:13px}.track button{min-width:4px}.body{gap:14px}.readout{font-size:13px}.step{gap:8px}.step b{min-width:74px}.progress strong{display:block}.grid svg{max-width:16px}article{scroll-margin:10px}.complete small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.meter i,.track button:after{animation:none}*{transition:none!important}}
+
+.hero,.banner{color:white}
+.switch button,.readout button{border-color:#dbe4ef;background:#f4f8fc}
+.switch button:hover:enabled,.readout button:hover{background:#d6e8fa}
+.chosen.done:before{color:#fff}
+footer{padding:0 0 105px;color:#51647b;font-size:13px}
+footer a{text-underline-offset:3px}
+@media(max-width:760px){.hero:after{background:linear-gradient(90deg,#06172ad9,transparent 90%),linear-gradient(0deg,#09152599,transparent 36%)}}
