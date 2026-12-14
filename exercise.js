@@ -40,9 +40,9 @@ const ids=[[[0,1,2,3,4,5],[6,7,8,9,4,5]],[[10,1,2,3,12,5],[11,7,8,13,9,5]],[[10,
 function pose(a,n){
  const line=(nums,color,width)=>'<polyline points="'+nums.map(i=>a[i*2]+','+a[i*2+1]).join(' ')+'" stroke="'+color+'" stroke-width="'+width+'"/>'
  const weight=[0,1,2,7,8,10,18].includes(n)?'<circle cx="'+(n===0?a[0]:a[10])+'" cy="'+(n===0?a[1]:a[11])+'" r="5" fill="#192638" stroke="white"/>':''
- return '<path stroke="#c6ced8" d="M4 99H98"/>'+(n===17?'<path fill="#ccd5df" d="M71 72h26v26H71z"/>':n===18?'<path d="M34 65h24v34H34z" fill="#ccd5df"/>':'')+
+ return '<path stroke="#445568" d="M4 99H98"/>'+(n===17?'<path fill="#465566" d="M71 72h26v26H71z"/>':n===18?'<path d="M34 65h24v34H34z" fill="#465566"/>':'')+
  (a.length>14?line([1,7,8],'#8493a7',6):'')+(a.length>18?line([0,9,10],'#b6806b',5):'')+
- line([1,2,3],'#27384e',7)+line([1,0],'#fc542a',11)+line([0,4,5],'#e7a581',5)+'<circle cx="'+a[12]+'" cy="'+a[13]+'" r="6.8" fill="#263448"/>'+weight
+ line([1,2,3],'#86b7de',7)+line([1,0],'#fc542a',11)+line([0,4,5],'#e7a581',5)+'<circle cx="'+a[12]+'" cy="'+a[13]+'" r="6.8" fill="#c7d7e6"/>'+weight
 }
 function move(id,title,dose){
  const [a,b,t]=forms[id]
