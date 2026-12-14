@@ -51,6 +51,10 @@ function detail(key){
  let time=({'2026-12-15':67,'2026-12-18':67,'2026-12-22':66,'2026-12-25':73,'2027-01-05':48})[key]
  let html='<div class="date row"><b>'+day+'</b><small>Месяц '+m+' · Неделя '+w+'</small></div><div class="banner '+(['bike','test'].includes(k)?'':'other')+'"><div class="type">'+icon(k,24)+(k==='bike'?'Смарт-станок':names[k])+'</div><h2>'+title+'</h2>'+(time?'<small>'+time+' мин</small>':'')+'</div><div class="pad body">'
  if(k==='rest')return html+'<p>Сегодня отдых по плану.</p></div>'
+ if(k==='bike'||k==='test'){
+  const file=key+'.fit'
+  html+='<a class="fit-download" href="fit/'+file+'" download="'+file+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать FIT за '+fmt(new Date(key),{day:'numeric',month:'long'})+'</a>'
+ }
  if(k==='bike')html+='<h3>План тренировки</h3>'+workout(key,m,w,a)
  else html+='<p>'+a+'</p>'
  if(k!=='gym'&&(p||h||c))html+='<div class="metrics">'+[p,h,c].map((x,i)=>x?'<div><small>'+['Мощность, Вт','Пульс, уд/мин','Каденс, об/мин'][i]+'</small><strong>'+x+'</strong></div>':'').join('')+'</div>'
