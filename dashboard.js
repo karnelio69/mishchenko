@@ -11,7 +11,7 @@ function buttonState(){
 function syncMotion(){
  buttonState()
  if(!playing||!visible||document.hidden){film.pause();return}
- if(!film.hasAttribute('src'))film.src='peloton.mp4'
+ if(!film.hasAttribute('src'))film.src='alpine.mp4'
  film.play().catch(err=>{if(err.name!=='AbortError'){playing=false;buttonState()}})
 }
 film.onplaying=()=>film.classList.add('ready')
