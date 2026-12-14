@@ -59,7 +59,7 @@ function detail(key){
  if(k==='bike')html+='<h3>План тренировки</h3>'+workout(key,m,w,a)
  else html+='<p>'+a+'</p>'
  if(k!=='gym'&&(p||h||c))html+='<div class="metrics">'+[p,h,c].map((x,i)=>x?'<div><small>'+['Мощность, Вт','Пульс, уд/мин','Каденс, об/мин'][i]+'</small><strong>'+x+'</strong></div>':'').join('')+'</div>'
- if(m===3)html+=k==='test'?((key.endsWith('07')?[16,17]:[19,20,21]).concat(24)).map(i=>'<p>'+tests[i]+'</p>').join(''):guide(({bike:[7,8,a.includes('ускорени')?9:10],run:[14],ski:[12,13]})[k]||[])
+ if(m===3)html+=k==='test'?((key.endsWith('07')?[16,17]:[19,20,21]).concat(24)).map(i=>'<p>'+tests[i]+'</p>').join(''):guide(({bike:[7,8,a.includes('ускорени')?9:10],ski:[12]})[k]||[])
  if(s)html+='<div class="moves">'+exercises(m,s)+'</div>'
  return html+completion(key)+'</div>'
 }

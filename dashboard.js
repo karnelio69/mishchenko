@@ -71,5 +71,5 @@ function highlight(i){
  document.querySelectorAll('.track button').forEach((el,j)=>el.classList.toggle('lit',j===activeStep))
 }
 function zoneView(m){
- return '<div class="card pad body"><div class="zone-grid"><b>Зона</b><b>Мощность</b><b>Пульс</b>'+zones[m-1].map(([z,h,p],i)=>'<strong style="color:var(--z'+i+')">'+z+'</strong><div><b>'+p+' Вт</b><div class="meter"><i style="width:'+(100*parseInt(p.split(/[-– ]/).pop())/152)+'%;background:var(--z'+i+')"></i></div></div><span>'+h+' уд/мин</span>').join('')+'</div>'+(m===3?'<h3>FTP · 127 Вт</h3>'+guide([7,8,9,10,12,14,22,23]):m===2?'<p>В исходном плане диапазон 56–62 Вт не отнесён к зоне.</p>':'')+'</div>'
+ return '<div class="card pad body"><div class="zone-grid"><b>Зона</b><b>Мощность</b><b>Пульс</b>'+zones[m-1].map(([z,h,p],i)=>'<strong style="color:var(--z'+i+')">'+z+'</strong><div><b>'+p+' Вт</b><div class="meter"><i style="width:'+(100*parseInt(p.split(/[-– ]/).pop())/152)+'%;background:var(--z'+i+')"></i></div></div><span>'+h+' уд/мин</span>').join('')+'</div>'+(m===3?'<h3>FTP · 127 Вт</h3>'+guide([7,8,9,10,12,22,23]):m===2?'<p>В исходном плане диапазон 56–62 Вт не отнесён к зоне.</p>':'')+'</div>'
 }
