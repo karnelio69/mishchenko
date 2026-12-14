@@ -139,3 +139,10 @@ button.demo span{background:#324558}
 button.demo:hover span,button.demo:focus-visible span{background:#a93612;color:white}
 @media(min-width:1650px){.hero{min-height:30vw}}
 @media(max-width:760px){.scenes video{object-position:77% center}.hero{min-height:245px}}
+.garmin .run-archive{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;width:100%;border-top:1px solid var(--line);padding-top:16px}
+.garmin .run-archive a{background:#e2f7f0;color:#08614a;border-color:#bce5d8}
+.run-stages{display:grid;gap:8px}
+.run-stages div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;background:#f1f7fa;border-radius:12px;padding:12px 14px}
+.run-stages div:nth-child(2){background:#e4f7f1;color:#075b45}
+.run-stages small{min-width:122px;text-align:right;color:inherit}
+@media(max-width:1050px){.run-stages div{grid-template-columns:1fr auto;gap:3px}.run-stages small{grid-column:1/-1;text-align:left}}

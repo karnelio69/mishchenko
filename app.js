@@ -16,7 +16,7 @@ function calendar(){
  let key=iso(date(month,i)),d=days[key],k=d?.[2],dual=k==='run'&&d[7],label=(names[k]||'Нет плана')+(dual?' и силовая':'')
  grid+='<button data-key="'+key+'" title="'+label+'" aria-label="'+i+', '+label+'" aria-pressed="'+(key===selected)+'" class="'+((key===selected?'chosen':!d?'empty':'')+(done.has(key)?' done':''))+'">'+i+(d?'<span style="display:flex">'+icon(k,19)+(dual?icon('gym',17):'')+'</span>':'')+'</button>'
  }
- main.innerHTML='<div class="layout"><div><div class="card pad"><div class="row"><h2>'+cap(fmt(first,{month:'long'}))+' '+first.getUTCFullYear()+'</h2><div class="switch"><button aria-label="Предыдущий месяц" '+(month===8?'disabled':'')+' onclick="shiftMonth(-1)">'+icon('prev')+'</button><button aria-label="Следующий месяц" '+(month===12?'disabled':'')+' onclick="shiftMonth(1)">'+icon('next')+'</button></div></div><div class="grid">'+grid+'</div><div class="legend">'+Object.keys(names).map(k=>'<span>'+icon(k,18)+names[k]+'</span>').join('')+'</div></div><div class="note">Даты без значка — без назначений.</div><aside class="card garmin"><div><h3>Смарт-станок · Garmin</h3><small>28 тренировок в формате FIT</small></div><a href="garmin.zip" download="garmin.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a><details><summary>Как загрузить тренировку</summary><p>Распакуй архив и выбери файл по дате. Если устройство поддерживает импорт тренировок по USB, скопируй FIT в папку Garmin/NewFiles, безопасно отключи устройство и открой список велотренировок. Дата в имени файла не добавляет тренировку в календарь Garmin Connect.</p></details></aside></div><article aria-live="polite" class="card">'+detail(selected)+'</article></div>'
+ main.innerHTML='<div class="layout"><div><div class="card pad"><div class="row"><h2>'+cap(fmt(first,{month:'long'}))+' '+first.getUTCFullYear()+'</h2><div class="switch"><button aria-label="Предыдущий месяц" '+(month===8?'disabled':'')+' onclick="shiftMonth(-1)">'+icon('prev')+'</button><button aria-label="Следующий месяц" '+(month===12?'disabled':'')+' onclick="shiftMonth(1)">'+icon('next')+'</button></div></div><div class="grid">'+grid+'</div><div class="legend">'+Object.keys(names).map(k=>'<span>'+icon(k,18)+names[k]+'</span>').join('')+'</div></div><div class="note">Даты без значка — без назначений.</div><aside class="card garmin"><div><h3>Смарт-станок · Garmin</h3><small>28 тренировок в формате FIT</small></div><a aria-label="Скачать ZIP для смарт-станка" href="garmin.zip" download="garmin.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a><div class="run-archive"><div><h3>Бег · Garmin</h3><small>10 тренировок в формате FIT</small></div><a aria-label="Скачать ZIP с беговыми тренировками" href="running.zip" download="running.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a></div><details><summary>Как загрузить тренировку</summary><p>Распакуй архив и выбери файл по дате. Если устройство поддерживает импорт тренировок по USB, скопируй FIT в папку Garmin/NewFiles, безопасно отключи устройство и открой список тренировок по выбранному виду спорта. Дата в имени файла не добавляет тренировку в календарь Garmin Connect.</p></details></aside></div><article aria-live="polite" class="card">'+detail(selected)+'</article></div>'
  if(profiles[selected])highlight(0)
  document.querySelectorAll('[data-key]').forEach(btn=>btn.onclick=()=>{selected=btn.dataset.key;calendar();$('.grid .chosen').focus({preventScroll:true});if(innerWidth<=760)$('article').scrollIntoView({behavior:motionPref.matches?'instant':'smooth'})})
 }
@@ -43,22 +43,27 @@ function workout(key,m,w,a){
  return lines.map(([n,x])=>'<div class="step"><b>'+n+'</b><span>'+x+'</span></div>').join('')
 }
 function guide(indices){return indices.map(i=>'<details><summary>'+tips[i].B+'</summary><p>'+tips[i].C+' '+tips[i].D+'</p></details>').join('')}
+function runStages(key){
+ const labels={'Warm up':'Разминка','Cool down':'Заминка',Run:'Бег',Hills:'Бег в горку',Walk:'Ходьба'}
+ return '<h3>Этапы бега · Garmin</h3><div class="run-stages">'+runs[key].map(([label,min,hr])=>
+  '<div><b>'+labels[label]+'</b><span>'+min+' мин</span><small>'+(hr?hr.join('–')+' уд/мин':'Без цели по ЧСС')+'</small></div>').join('')+'</div>'
+}
 function detail(key){
  const d=days[key],day=cap(fmt(new Date(key),{weekday:'long',day:'numeric',month:'long'}))
  if(!d)return '<div class="pad"><h2>'+day+'</h2><p>На эту дату в программе нет назначений.</p></div>'
  let [m,w,k,a,p,h,c,s]=d
  const title=k==='bike'?(a.includes('ускорени')?'Ускорения и ровная езда':a.includes('каденс')?a.includes('скоростное')?'Каденс и скорость':'Работа над каденсом':a.includes('темп')?'Темповая работа':a.includes('силовое')?'Силовые интервалы':'Ровная езда'):k==='gym'?'Силовая № '+s:k==='rest'?'День отдыха':k==='test'?m===3?w===4&&key.endsWith('07')?'Тест FTP':'Тест на каденс':'Контрольные тесты':k==='ski'?'Лыжи в ровном темпе':s?'Бег и силовая № '+s:a.includes('горку')?'Бег в горку':'Лёгкий бег'
- const time=durationText(key)
+ const time=runs[key]?'Бег · '+runs[key].reduce((sum,r)=>sum+r[1],0)+' мин':durationText(key)
  let html='<div class="date row"><b>'+day+'</b><small>Месяц '+m+' · Неделя '+w+'</small></div><div class="banner '+k+'"><div class="type">'+icon(k,24)+(k==='bike'?'Смарт-станок':names[k])+'</div><h2>'+title+'</h2>'+(time?'<small>'+time+'</small>':'')+'</div><div class="pad body">'
  if(k==='rest')return html+'<p>Сегодня отдых по плану.</p></div>'
- if(k==='bike'||k==='test'){
-  html+=chart(key)
+ if(k==='bike'||k==='test'||runs[key]){
+  html+=runs[key]?runStages(key):chart(key)
   const file=key+'.fit'
-  html+='<a class="fit-download" href="fit/'+file+'" download="'+file+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать FIT за '+fmt(new Date(key),{day:'numeric',month:'long'})+'</a>'
+  html+='<a class="fit-download" href="'+(runs[key]?'running/':'fit/')+file+'" download="'+file+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать FIT за '+fmt(new Date(key),{day:'numeric',month:'long'})+'</a>'
  }
  if(k==='bike')html+='<h3>План тренировки</h3>'+workout(key,m,w,a)
  else html+='<p>'+a+'</p>'
- if(k!=='gym'&&(p||h||c))html+='<div class="metrics">'+[p,h,c].map((x,i)=>x?'<div><small>'+['Мощность, Вт','Пульс, уд/мин','Каденс, об/мин'][i]+'</small><strong>'+x+'</strong></div>':'').join('')+'</div>'
+ if(k!=='gym'&&k!=='run'&&(p||h||c))html+='<div class="metrics">'+[p,h,c].map((x,i)=>x?'<div><small>'+['Мощность, Вт','Пульс, уд/мин','Каденс, об/мин'][i]+'</small><strong>'+x+'</strong></div>':'').join('')+'</div>'
  if(m===3)html+=k==='test'?((key.endsWith('07')?[16,17]:[19,20,21]).concat(24)).map(i=>'<p>'+tests[i]+'</p>').join(''):guide(({bike:[7,8,a.includes('ускорени')?9:10],ski:[12]})[k]||[])
  if(s)html+='<div class="moves">'+exercises(m,s)+'</div>'
  return html+completion(key)+'</div>'
