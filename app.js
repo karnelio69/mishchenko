@@ -126,7 +126,15 @@ function transferInfo(key,mode){
  </ol>
  <p><b>Часы только заряжаются?</b> Удерживай среднюю левую кнопку на циферблате. Открой «Настройки часов → Система → Расширенные → Режим USB», выбери MTP и подключи часы заново.</p>
  <p><b>Нет тренировки в списке?</b> Проверь профиль занятия и название. Дата в имени файла не добавляет тренировку в календарь Garmin Connect. Если папки NewFiles нет или часы не приняли файл, запиши план в Garmin Connect через «Тренировки и планирование → Тренировки» и выбери «Отправить на устройство».</p>
- </details></div>`
+ </details>
+ <details class="transfer"><summary>Без компьютера · Garmin Connect</summary>
+ <p>План с сайта нужно ввести вручную. Скачивать FIT на телефон для этого не нужно.</p>
+ <ol>
+ <li>В приложении Garmin Connect открой <b>Ещё → Тренировки и планирование → Тренировки</b>.</li>
+ <li>Выбери готовую тренировку или нажми «Создать тренировку», выбери вид спорта, перенеси этапы из карточки и сохрани под названием с датой. Бег и силовую сохрани отдельно.</li>
+ <li>Открой тренировку, нажми «Отправить на устройство», выбери Forerunner 970 и синхронизируй часы.</li>
+ <li>На часах выбери соответствующее занятие и открой сохранённую тренировку в библиотеке тренировок.</li>
+ </ol></details></div>`
 }
 document.addEventListener('click',event=>{
  const link=event.target.closest('a[download]')
@@ -150,6 +158,19 @@ function gymLibrary(m,s){
  const files=Object.keys(days).filter(k=>days[k][0]===m&&days[k][7]===s)
  return '<details class="gym-list"><summary>Скачать FIT для Garmin · Силовая № '+s+'</summary><div>'+files.map(gymLink).join('')+'</div><a href="strength.zip" download>Все 17 силовых тренировок · ZIP</a>'+transferInfo(null,'gym')+'</details>'
 }
+function skiWatch(plan,hr){
+ const duration=plan.match(/(?:\d+ час\s+)?\d+ мин/)?.[0]||'время из плана'
+ return `<div class="handoff">
+ <b>Forerunner 970 · Лыжные гонки</b>
+ <p>Настрой на часах без компьютера и FIT. Сегодня — <b>${duration}</b> при пульсе <b>${hr} уд/мин</b>.</p>
+ <details class="transfer"><summary>Как настроить часы и начать</summary>
+ <ol>
+ <li>На циферблате нажми верхнюю правую кнопку. Открой «Занятия → Зимние виды спорта» и выбери «Лыжные гонки классическим ходом» или «Лыжные гонки коньковым ходом».</li>
+ <li>До старта нажми нижнюю левую кнопку. Открой настройки занятия → «Оповещения». Чтобы изменить сигнал, выбери его в списке. Для первого раза выбери «Добавить новый».</li>
+ <li>Если доступно оповещение о пульсе, задай диапазон <b>${hr} уд/мин</b>. Для оповещения «Время» укажи <b>${duration}</b>. Перед каждым выходом сверяй время с планом.</li>
+ <li>Вернись на экран занятия и нажми START. Если в профиле нет нужного сигнала, следи за временем и пульсом на экране. Через <b>${duration}</b> нажми STOP и выбери «Сохранить».</li>
+ </ol></details></div>`
+}
 function detail(key){
  const d=days[key],day=cap(fmt(new Date(key),{weekday:'long',day:'numeric',month:'long'}))
  if(!d)return '<div class="pad"><h2>'+day+'</h2><p>На эту дату в программе нет назначений.</p></div>'
@@ -170,6 +191,7 @@ function detail(key){
  else html+='<p>'+a+'</p>'
  if(k!=='gym'&&k!=='run'&&(p||h||c))html+='<div class="metrics">'+[p,h,c].map((x,i)=>x?'<div><small>'+['Мощность, Вт','Пульс, уд/мин','Каденс, об/мин'][i]+'</small><strong>'+x+'</strong></div>':'').join('')+'</div>'
  if(m===3)html+=k==='test'?((key.endsWith('07')?[16,17]:[19,20,21]).concat(24)).map(i=>'<p>'+tests[i]+'</p>').join(''):guide(({bike:[7,8,a.includes('ускорени')?9:10],ski:[12]})[k]||[])
+ if(k==='ski')html+=skiWatch(a,h)
  if(s)html+='<div class="moves">'+exercises(m,s)+'</div>'
  return html+completion(key)+'</div>'
 }
