@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://intervals.icu; base-uri 'none'; form-action 'none'">
+<title>План на часах · Евгения Мищенко</title>
+<link rel="stylesheet" href="style.css?v=12">
+<script defer src="program.js?v=7"></script>
+<script defer src="sync.js?v=1"></script>
+</head>
+<body>
+<div class="sync">
+<a href="./">← К календарю</a>
+<h1>План на часах</h1>
+<p>Евгения Мищенко · Forerunner 970</p>
+<section class="card pad">
+<h2>1. Подключи Garmin</h2>
+<p>Это нужно сделать один раз. Открой <a href="https://intervals.icu/settings" target="_blank" rel="noopener">настройки Intervals.icu</a> и войди в свой аккаунт или создай его.</p>
+<p>Найди Garmin Connect, подключи свой аккаунт Garmin и разреши передачу тренировок. В Intervals.icu включи <b>Upload workouts</b> для велосипеда и бега. Вернись в эту вкладку.</p>
+</section>
+<section class="card pad">
+<h2>2. Выбери даты</h2>
+<p>На часы передаются станок и бег. Силовые и лыжи остаются в календаре сайта. В совмещённые дни отправится только бег.</p>
+<div class="choices"><button id="future">С сегодняшнего дня</button><button id="clear">Снять выбор</button></div>
+<div id="dates"></div>
+</section>
+<section class="card pad">
+<h2>3. Отправь в Intervals.icu</h2>
+<p>Внизу <a href="https://intervals.icu/settings" target="_blank" rel="noopener">настроек Intervals.icu</a> открой <b>Developer Settings</b>. Создай или скопируй API Key своего аккаунта. Вернись сюда и вставь его в поле ниже.</p>
+<p>Ключ даёт доступ к аккаунту. Никому его не пересылай. Сайт отправит ключ только в Intervals.icu и не сохранит его.</p>
+<label for="token"><b>Личный ключ Intervals.icu</b></label>
+<input id="token" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="Вставь API Key">
+<p>Повторная отправка обновит ранее отправленные с сайта занятия за выбранные даты, включая твои правки в них. Снятие выбора ничего не удаляет.</p>
+<button id="send" disabled>Отправить</button>
+<p id="result" role="status"></p>
+</section>
+<section class="card pad">
+<h2>4. Синхронизируй часы</h2>
+<p>Проверь даты, этапы и цели в <a href="https://intervals.icu/" target="_blank" rel="noopener">календаре Intervals.icu</a>. При преобразовании FIT часть целей, например каденс, может измениться. Сверяй их с планом на сайте.</p>
+<p>Включи Bluetooth, открой Garmin Connect на телефоне и синхронизируй часы. В календаре Garmin появятся ближайшие тренировки. Остальные передаются по мере приближения даты.</p>
+<p>На часах открой «Бег» или «Велотренажер» и выбери тренировку дня. При изменении плана на сайте заново отправь изменённые даты.</p>
+</section>
+</div>
+</body></html>
