@@ -146,3 +146,12 @@ button.demo:hover span,button.demo:focus-visible span{background:#a93612;color:w
 .run-stages div:nth-child(2){background:#e4f7f1;color:#075b45}
 .run-stages small{min-width:122px;text-align:right;color:inherit}
 @media(max-width:1050px){.run-stages div{grid-template-columns:1fr auto;gap:3px}.run-stages small{grid-column:1/-1;text-align:left}}
+.garmin .gym-archive a,.gym-file{background:#f1eaff;color:#532995;border:1px solid #d9c6fa}
+.garmin .gym-archive a:hover,.gym-file:hover{background:#e4d6ff}
+.gym-list{padding:16px 18px;background:white;border-radius:14px;margin:0 0 20px}
+.gym-list>div{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.gym-list>a{color:#532995;font-weight:700}
+.gym-list .transfer{margin-top:16px}
+.transfer{font-size:15px}
+.transfer p{color:#40536c}
+@media(max-width:600px){.gym-list .gym-file{width:100%;padding:12px 6px}}
