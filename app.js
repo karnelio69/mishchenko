@@ -48,16 +48,107 @@ function runStages(key){
  return '<h3>Этапы бега · Garmin</h3><div class="run-stages">'+runs[key].map(([label,min,hr])=>
   '<div><b>'+labels[label]+'</b><span>'+min+' мин</span><small>'+(hr?hr.join('–')+' уд/мин':'Без цели по ЧСС')+'</small></div>').join('')+'</div>'
 }
-function transferInfo(){
- return '<details class="transfer"><summary>Как перенести FIT на часы</summary><p>Это план занятия. Страница «Импорт данных» в Garmin Connect предназначена для записанных активностей и может отклонить такой FIT.</p><p>Для проверки по USB подключи часы к компьютеру. Если доступна папка Garmin/NewFiles, скопируй туда один файл .fit, предварительно распаковав ZIP. Отключи часы и проверь список тренировок в нужном виде спорта.</p><p>Если файл не появился, создай тренировку в Garmin Connect в разделе «Тренировки и планирование» → «Тренировки» и выбери «Отправить на устройство».</p></details>'
+const watchNames={
+ "fit/2026-09-12.fit": "09-12 Cadence",
+ "fit/2026-09-15.fit": "09-15 Steady",
+ "fit/2026-09-17.fit": "09-17 Steady",
+ "fit/2026-09-19.fit": "09-19 Cadence",
+ "fit/2026-09-22.fit": "09-22 Tempo",
+ "fit/2026-09-24.fit": "09-24 Steady",
+ "fit/2026-09-26.fit": "09-26 Cadence",
+ "fit/2026-09-28.fit": "09-28 Tempo",
+ "fit/2026-10-01.fit": "10-01 Steady",
+ "fit/2026-10-03.fit": "10-03 Steady",
+ "fit/2026-10-06.fit": "10-06 Cadence",
+ "fit/2026-10-08.fit": "10-08 Tests",
+ "fit/2026-10-10.fit": "10-10 Steady",
+ "fit/2026-10-13.fit": "10-13 Cadence",
+ "fit/2026-10-17.fit": "10-17 Speed",
+ "fit/2026-10-20.fit": "10-20 Low rpm",
+ "fit/2026-10-24.fit": "10-24 Speed",
+ "fit/2026-10-27.fit": "10-27 Tempo",
+ "fit/2026-11-08.fit": "11-08 Steady",
+ "fit/2026-11-11.fit": "11-11 Steady",
+ "fit/2026-11-13.fit": "11-13 Tests",
+ "fit/2026-12-15.fit": "12-15 Speed",
+ "fit/2026-12-18.fit": "12-18 Tempo",
+ "fit/2026-12-22.fit": "12-22 Speed",
+ "fit/2026-12-25.fit": "12-25 Tempo",
+ "fit/2027-01-05.fit": "01-05 Speed",
+ "fit/2027-01-07.fit": "01-07 FTP",
+ "fit/2027-01-10.fit": "01-10 Cad test",
+ "running/2026-10-14.fit": "10-14 Run",
+ "running/2026-10-18.fit": "10-18 Run",
+ "running/2026-10-22.fit": "10-22 Hills",
+ "running/2026-10-26.fit": "10-26 Run",
+ "running/2026-10-29.fit": "10-29 Hills",
+ "running/2026-11-12.fit": "11-12 Run",
+ "running/2026-12-17.fit": "12-17 Run",
+ "running/2026-12-24.fit": "12-24 Run",
+ "running/2026-12-30.fit": "12-30 Run",
+ "running/2027-01-06.fit": "01-06 Run",
+ "strength/2026-09-13-strength.fit": "09-13 Gym 1",
+ "strength/2026-09-20-strength.fit": "09-20 Gym 1",
+ "strength/2026-09-23-strength.fit": "09-23 Gym 2",
+ "strength/2026-09-27-strength.fit": "09-27 Gym 1",
+ "strength/2026-09-30-strength.fit": "09-30 Gym 2",
+ "strength/2026-10-04-strength.fit": "10-04 Gym 1",
+ "strength/2026-10-11-strength.fit": "10-11 Gym 1",
+ "strength/2026-10-21-strength.fit": "10-21 Gym 2",
+ "strength/2026-10-25-strength.fit": "10-25 Gym 1",
+ "strength/2026-11-09-strength.fit": "11-09 Gym 1",
+ "strength/2026-12-16-strength.fit": "12-16 Gym 1",
+ "strength/2026-12-19-strength.fit": "12-19 Gym 2",
+ "strength/2026-12-23-strength.fit": "12-23 Gym 1",
+ "strength/2026-12-26-strength.fit": "12-26 Gym 2",
+ "strength/2026-12-30-strength.fit": "12-30 Gym 2",
+ "strength/2027-01-02-strength.fit": "01-02 Gym 1",
+ "strength/2027-01-08-strength.fit": "01-08 Gym 2"
 }
+const watchMenu={fit:'Велотренировки → Велотренажер',running:'Бег',strength:'Тренажерный зал → Сил. трен.'}
+function transferInfo(key,mode){
+ const paths=key?[...(profiles[key]?['fit/'+key+'.fit']:[]),...(runs[key]?['running/'+key+'.fit']:[]),...(days[key][7]?['strength/'+key+'-strength.fit']:[])]:[]
+ const matches=paths.map(path=>'<li><b>'+watchMenu[path.split('/')[0]]+'</b><br>'+path.split('/')[1]+' → <strong>'+watchNames[path]+'</strong></li>').join('')
+ const target=matches?'<ul class="watch-files">'+matches+'</ul>':'<p>Для станка открой «Велотренировки → Велотренажер», для бега — «Бег», для силовой — «Тренажерный зал → Сил. трен.». На часах дата идёт в порядке месяц-день. Например, 12-15 — это 15 декабря.</p>'
+ const start=mode==='gym'?'Выбери дату в списке выше и скачай FIT.':key?'В папке «Загрузки» на компьютере найди скачанный FIT за выбранную дату.':'Скачай ZIP на компьютер, нажми правой кнопкой на архив и выбери «Извлечь всё». Открой распакованную папку и выбери FIT по дате.'
+ return `<div class="handoff">
+ <b>Forerunner 970 · Windows + USB</b>
+ <p>Передай файл прямо на часы. Раздел «Импорт данных» в Garmin Connect предназначен для записанных занятий.</p>
+ <details class="transfer"><summary>Как перенести и запустить тренировку</summary>
+ <ol>
+ <li>${start} ${mode==='gym'?'Если скачала ZIP, сначала распакуй его.':''}</li>
+ <li>Подключи часы к компьютеру USB-кабелем с передачей данных. Открой проводник клавишами <b>Win + E</b>.</li>
+ <li>Открой <b>Этот компьютер → Forerunner 970 → Внутренняя память (Internal Storage) → Garmin → NewFiles</b>. Скопируй туда выбранный файл <b>.fit</b>.</li>
+ <li>Дождись завершения копирования, отключи часы и дай им обработать файл.</li>
+ <li>На циферблате нажми верхнюю правую кнопку. Открой <b>Занятия</b> и выбери нужный профиль. ${target}</li>
+ <li>Для бега или велосипеда нажми нижнюю левую кнопку и открой <b>Тренировка → Библиотека тренировок</b>. Для силовой выбери занятие из списка в профиле силовых тренировок.</li>
+ <li>Найди название тренировки, выбери <b>Начать тренировку</b> и нажми верхнюю правую кнопку для запуска таймера.</li>
+ </ol>
+ <p><b>Часы только заряжаются?</b> Удерживай среднюю левую кнопку на циферблате. Открой «Настройки часов → Система → Расширенные → Режим USB», выбери MTP и подключи часы заново.</p>
+ <p><b>Нет тренировки в списке?</b> Проверь профиль занятия и название. Дата в имени файла не добавляет тренировку в календарь Garmin Connect. Если папки NewFiles нет или часы не приняли файл, запиши план в Garmin Connect через «Тренировки и планирование → Тренировки» и выбери «Отправить на устройство».</p>
+ </details></div>`
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[download]')
+ if(!link)return
+ const group=link.closest('article,.gym-list,.garmin')
+ const guide=group?.querySelector('.transfer')
+ if(!guide)return
+ guide.open=true
+ if(guide.getBoundingClientRect().top>window.innerHeight-180)guide.closest('.handoff').scrollIntoView({block:'start'})
+ if(group.matches('.gym-list')){
+  guide.querySelector('.watch-files')?.remove()
+  if(watchNames[link.getAttribute('href')])guide.querySelector('summary').insertAdjacentHTML('afterend','<p class="watch-files">На часах выбери <b>'+watchNames[link.getAttribute('href')]+'</b></p>')
+
+ }
+})
 function gymLink(key){
  const file=key+'-strength.fit'
  return '<a class="fit-download gym-file" href="strength/'+file+'" download="'+file+'">'+icon('gym',20)+'Силовая · FIT за '+fmt(new Date(key),{day:'numeric',month:'long'})+'</a>'
 }
 function gymLibrary(m,s){
  const files=Object.keys(days).filter(k=>days[k][0]===m&&days[k][7]===s)
- return '<details class="gym-list"><summary>Скачать FIT для Garmin · Силовая № '+s+'</summary><div>'+files.map(gymLink).join('')+'</div><a href="strength.zip" download>Все 17 силовых тренировок · ZIP</a>'+transferInfo()+'</details>'
+ return '<details class="gym-list"><summary>Скачать FIT для Garmin · Силовая № '+s+'</summary><div>'+files.map(gymLink).join('')+'</div><a href="strength.zip" download>Все 17 силовых тренировок · ZIP</a>'+transferInfo(null,'gym')+'</details>'
 }
 function detail(key){
  const d=days[key],day=cap(fmt(new Date(key),{weekday:'long',day:'numeric',month:'long'}))
@@ -73,7 +164,7 @@ function detail(key){
   html+='<a class="fit-download" href="'+(runs[key]?'running/':'fit/')+file+'" download="'+file+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'+(s?'Бег · FIT за ':'Скачать FIT за ')+fmt(new Date(key),{day:'numeric',month:'long'})+'</a>'
  }
  if(s)html+=gymLink(key)
- if(s||runs[key]||profiles[key])html+=transferInfo()
+ if(s||runs[key]||profiles[key])html+=transferInfo(key)
  if(s)html+='<small>Отдых до нажатия LAP. Л и П обозначают левую и правую стороны.'+(m===3?(s===1?' В FIT для приседа и тяги задано 10 повторений, для планки — 30 секунд.':' В FIT для отжиманий задано 12 повторений.'):'')+'</small>'
  if(k==='bike')html+='<h3>План тренировки</h3>'+workout(key,m,w,a)
  else html+='<p>'+a+'</p>'

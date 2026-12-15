@@ -155,3 +155,13 @@ button.demo:hover span,button.demo:focus-visible span{background:#a93612;color:w
 .transfer{font-size:15px}
 .transfer p{color:#40536c}
 @media(max-width:600px){.gym-list .gym-file{width:100%;padding:12px 6px}}
+.handoff{width:100%;border-radius:14px;padding:15px 16px;background:#eff6fc;color:#173554;font-size:15px;overflow-wrap:anywhere}
+.handoff p,.body .handoff p{margin:6px 0 0;color:#36516b;line-height:1.55}
+.handoff .transfer{margin-top:12px;padding-top:12px;border-color:#cddfea}
+.handoff summary{color:#145987}
+.handoff ol{padding-left:22px;margin-bottom:16px}
+.handoff li{padding-left:3px;margin:10px 0}
+.handoff ol>li::marker{font-weight:800;color:#15619c}
+.handoff .watch-files{background:white;border-radius:10px;list-style:none;padding:9px 10px;margin:10px 0}
+.handoff .watch-files li{margin:4px 0}
+.handoff strong{color:#065f76}
