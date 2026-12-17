@@ -7,7 +7,7 @@ nav.forEach((b,i)=>b.insertAdjacentHTML('afterbegin',icon(['cal','gym','total'][
 $('#period').innerHTML=icon('cal')+'Сентябрь 2026 — январь 2027'
 $('#weeks').innerHTML=icon('weeks')+'12 недель'
 $('#total').innerHTML=icon('total')+Object.values(days).reduce((a,d)=>a+(d[2]!=='rest')+(d[2]==='run'&&!!d[7]),0)+' тренировок'
-let selected='2026-12-15',month=11,block=3,complex=1,page=0
+let selected='2026-12-18',month=11,block=3,complex=1,page=0
 const iso=d=>d.toISOString().slice(0,10),date=(i,n)=>new Date(Date.UTC(2026,i,n)),fmt=(d,o)=>d.toLocaleDateString('ru-RU',{...o,timeZone:'UTC'}),cap=x=>x[0].toUpperCase()+x.slice(1)
 function calendar(){
  let first=date(month,1),offset=(first.getUTCDay()+6)%7,grid='Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(x=>'<small>'+x+'</small>').join('')
@@ -16,21 +16,23 @@ function calendar(){
  let key=iso(date(month,i)),d=days[key],k=d?.[2],dual=k==='run'&&d[7],label=(names[k]||'Нет плана')+(dual?' и силовая':'')
  grid+='<button data-key="'+key+'" title="'+label+'" aria-label="'+i+', '+label+'" aria-pressed="'+(key===selected)+'" class="'+((key===selected?'chosen':!d?'empty':'')+(done.has(key)?' done':''))+'">'+i+(d?'<span style="display:flex">'+icon(k,19)+(dual?icon('gym',17):'')+'</span>':'')+'</button>'
  }
- main.innerHTML='<div class="layout"><div><div class="card pad"><div class="row"><h2>'+cap(fmt(first,{month:'long'}))+' '+first.getUTCFullYear()+'</h2><div class="switch"><button aria-label="Предыдущий месяц" '+(month===8?'disabled':'')+' onclick="shiftMonth(-1)">'+icon('prev')+'</button><button aria-label="Следующий месяц" '+(month===12?'disabled':'')+' onclick="shiftMonth(1)">'+icon('next')+'</button></div></div><div class="grid">'+grid+'</div><div class="legend">'+Object.keys(names).map(k=>'<span>'+icon(k,18)+names[k]+'</span>').join('')+'</div></div><a class="sync-link" href="sync.html">На часы с Android · Intervals.icu →</a><div class="note">Даты без значка — без назначений.</div><aside class="card garmin"><div><h3>Смарт-станок · Garmin</h3><small>28 тренировок в формате FIT</small></div><a aria-label="Скачать ZIP для смарт-станка" href="garmin.zip" download="garmin.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a><div class="run-archive"><div><h3>Бег · Garmin</h3><small>10 тренировок в формате FIT</small></div><a aria-label="Скачать ZIP с беговыми тренировками" href="running.zip" download="running.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a></div><div class="run-archive gym-archive"><div><h3>Силовые · Garmin</h3><small>17 тренировок в формате FIT</small></div><a aria-label="Скачать ZIP с силовыми тренировками" href="strength.zip" download="strength.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a></div>'+transferInfo()+'</aside></div><article aria-live="polite" class="card">'+detail(selected)+'</article></div>'
+ main.innerHTML='<div class="layout"><div><div class="card pad"><div class="row"><h2>'+cap(fmt(first,{month:'long'}))+' '+first.getUTCFullYear()+'</h2><div class="switch"><button aria-label="Предыдущий месяц" '+(month===8?'disabled':'')+' onclick="shiftMonth(-1)">'+icon('prev')+'</button><button aria-label="Следующий месяц" '+(month===12?'disabled':'')+' onclick="shiftMonth(1)">'+icon('next')+'</button></div></div><div class="grid">'+grid+'</div><div class="legend">'+Object.keys(names).map(k=>'<span>'+icon(k,18)+names[k]+'</span>').join('')+'</div></div><a class="sync-link" href="sync.html">На часы с Android · Intervals.icu →</a><div class="note">Даты без значка — без назначений.</div><aside class="card garmin"><div><h3>Смарт-станок · Garmin</h3><small>27 тренировок в формате FIT</small></div><a aria-label="Скачать ZIP для смарт-станка" href="garmin.zip" download="garmin.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a><div class="run-archive"><div><h3>Бег · Garmin</h3><small>10 тренировок в формате FIT</small></div><a aria-label="Скачать ZIP с беговыми тренировками" href="running.zip" download="running.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a></div><div class="run-archive gym-archive"><div><h3>Силовые · Garmin</h3><small>16 тренировок в формате FIT</small></div><a aria-label="Скачать ZIP с силовыми тренировками" href="strength.zip" download="strength.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать ZIP</a></div>'+transferInfo()+'</aside></div><article aria-live="polite" class="card">'+detail(selected)+'</article></div>'
  if(profiles[selected])highlight(0)
  document.querySelectorAll('[data-key]').forEach(btn=>btn.onclick=()=>{selected=btn.dataset.key;calendar();$('.grid .chosen').focus({preventScroll:true});if(innerWidth<=760)$('article').scrollIntoView({behavior:motionPref.matches?'instant':'smooth'})})
 }
 function shiftMonth(n){month+=n;selected=Object.keys(days).find(k=>k.startsWith(iso(date(month,1)).slice(0,7))&&days[k][2]==='bike');calendar()}
 function workout(key,m,w,a){
  const info={
- '2026-12-15':[6,25,15],'2026-12-22':[8,25,10],'2027-01-05':[4,15,10]
+ '2026-12-22':[8,25,10],'2027-01-05':[4,15,10]
  }[key]
  let lines=[]
  if(info){
  let [n,steady,end]=info
  lines=[['15 мин','Разминка · 55–75 Вт'],[n+' циклов','20 с на максимальном каденсе + 1 мин 40 с легко на 55–70 Вт'],[steady+' мин','Ровная езда · 75–85 Вт · 85–90 об/мин'],[end+' мин','Заминка · 50–60 Вт']]
+ }else if(key==='2026-12-18'){
+ lines=[['15 мин','Разминка · 55–75 Вт'],['42 мин','Ровная езда · 75–85 Вт · 85–90 об/мин'],['10 мин','Заминка · 50–60 Вт']]
  }else if(m===3){
- let n=w===1?5:7
+ let n=7
  lines=[['15 мин','Разминка · 55–75 Вт'],['3 цикла',n+' мин темпа на 100–105 Вт + 4 мин легко на 55–70 Вт'],['15 мин','Ровная езда · 75–85 Вт'],['10 мин','Заминка · 50–60 Вт']]
  }else{
  let parts=[]
@@ -70,8 +72,7 @@ const watchNames={
  "fit/2026-11-08.fit": "11-08 Steady",
  "fit/2026-11-11.fit": "11-11 Steady",
  "fit/2026-11-13.fit": "11-13 Tests",
- "fit/2026-12-15.fit": "12-15 Speed",
- "fit/2026-12-18.fit": "12-18 Tempo",
+ "fit/2026-12-18.fit": "12-18 Aerobic",
  "fit/2026-12-22.fit": "12-22 Speed",
  "fit/2026-12-25.fit": "12-25 Tempo",
  "fit/2027-01-05.fit": "01-05 Speed",
@@ -83,7 +84,7 @@ const watchNames={
  "running/2026-10-26.fit": "10-26 Run",
  "running/2026-10-29.fit": "10-29 Hills",
  "running/2026-11-12.fit": "11-12 Run",
- "running/2026-12-17.fit": "12-17 Run",
+ "running/2026-12-20.fit": "12-20 Run",
  "running/2026-12-24.fit": "12-24 Run",
  "running/2026-12-30.fit": "12-30 Run",
  "running/2027-01-06.fit": "01-06 Run",
@@ -97,7 +98,6 @@ const watchNames={
  "strength/2026-10-21-strength.fit": "10-21 Gym 2",
  "strength/2026-10-25-strength.fit": "10-25 Gym 1",
  "strength/2026-11-09-strength.fit": "11-09 Gym 1",
- "strength/2026-12-16-strength.fit": "12-16 Gym 1",
  "strength/2026-12-19-strength.fit": "12-19 Gym 2",
  "strength/2026-12-23-strength.fit": "12-23 Gym 1",
  "strength/2026-12-26-strength.fit": "12-26 Gym 2",
@@ -156,7 +156,7 @@ function gymLink(key){
 }
 function gymLibrary(m,s){
  const files=Object.keys(days).filter(k=>days[k][0]===m&&days[k][7]===s)
- return '<details class="gym-list"><summary>Скачать FIT для Garmin · Силовая № '+s+'</summary><div>'+files.map(gymLink).join('')+'</div><a href="strength.zip" download>Все 17 силовых тренировок · ZIP</a>'+transferInfo(null,'gym')+'</details>'
+ return '<details class="gym-list"><summary>Скачать FIT для Garmin · Силовая № '+s+'</summary><div>'+files.map(gymLink).join('')+'</div><a href="strength.zip" download>Все 16 силовых тренировок · ZIP</a>'+transferInfo(null,'gym')+'</details>'
 }
 function skiWatch(plan,hr){
  const duration=plan.match(/(?:\d+ час\s+)?\d+ мин/)?.[0]||'время из плана'
@@ -175,7 +175,7 @@ function detail(key){
  const d=days[key],day=cap(fmt(new Date(key),{weekday:'long',day:'numeric',month:'long'}))
  if(!d)return '<div class="pad"><h2>'+day+'</h2><p>На эту дату в программе нет назначений.</p></div>'
  let [m,w,k,a,p,h,c,s]=d
- const title=k==='bike'?(a.includes('ускорени')?'Ускорения и ровная езда':a.includes('каденс')?a.includes('скоростное')?'Каденс и скорость':'Работа над каденсом':a.includes('темп')?'Темповая работа':a.includes('силовое')?'Силовые интервалы':'Ровная езда'):k==='gym'?'Силовая № '+s:k==='rest'?'День отдыха':k==='test'?m===3?w===4&&key.endsWith('07')?'Тест FTP':'Тест на каденс':'Контрольные тесты':k==='ski'?'Лыжи в ровном темпе':s?'Бег и силовая № '+s:a.includes('горку')?'Бег в горку':'Лёгкий бег'
+ const title=key==='2026-12-18'?'Аэробная тренировка':k==='bike'?(a.includes('ускорени')?'Ускорения и ровная езда':a.includes('каденс')?a.includes('скоростное')?'Каденс и скорость':'Работа над каденсом':a.includes('темп')?'Темповая работа':a.includes('силовое')?'Силовые интервалы':'Ровная езда'):k==='gym'?'Силовая № '+s:k==='rest'?'День отдыха':k==='test'?m===3?w===4&&key.endsWith('07')?'Тест FTP':'Тест на каденс':'Контрольные тесты':k==='ski'?'Лыжи в ровном темпе':s?'Бег и силовая № '+s:a.includes('горку')?'Бег в горку':'Лёгкий бег'
  const time=runs[key]?'Бег · '+runs[key].reduce((sum,r)=>sum+r[1],0)+' мин':durationText(key)
  let html='<div class="date row"><b>'+day+'</b><small>Месяц '+m+' · Неделя '+w+'</small></div><div class="banner '+k+'"><div class="type">'+icon(k,24)+(k==='bike'?'Смарт-станок':names[k])+'</div><h2>'+title+'</h2>'+(time?'<small>'+time+'</small>':'')+'</div><div class="pad body">'
  if(k==='rest')return html+'<p>Сегодня отдых по плану.</p></div>'
@@ -191,7 +191,7 @@ function detail(key){
  if(k==='bike')html+='<h3>План тренировки</h3>'+workout(key,m,w,a)
  else html+='<p>'+a+'</p>'
  if(k!=='gym'&&k!=='run'&&(p||h||c))html+='<div class="metrics">'+[p,h,c].map((x,i)=>x?'<div><small>'+['Мощность, Вт','Пульс, уд/мин','Каденс, об/мин'][i]+'</small><strong>'+x+'</strong></div>':'').join('')+'</div>'
- if(m===3)html+=k==='test'?((key.endsWith('07')?[16,17]:[19,20,21]).concat(24)).map(i=>'<p>'+tests[i]+'</p>').join(''):guide(({bike:[7,8,a.includes('ускорени')?9:10],ski:[12]})[k]||[])
+ if(m===3)html+=k==='test'?((key.endsWith('07')?[16,17]:[19,20,21]).concat(24)).map(i=>'<p>'+tests[i]+'</p>').join(''):guide(({bike:key==='2026-12-18'?[7,8]:[7,8,a.includes('ускорени')?9:10],ski:[12]})[k]||[])
  if(k==='ski')html+=skiWatch(a,h)
  if(s)html+='<div class="moves">'+exercises(m,s)+'</div>'
  return html+completion(key)+'</div>'
